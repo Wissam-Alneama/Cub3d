@@ -6,7 +6,7 @@
 /*   By: maryaada <maryaada@student.42abui.ae>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 07:31:29 by maryaada          #+#    #+#             */
-/*   Updated: 2026/11/22 19:43:35 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/11/29 21:10:49 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,22 @@ typedef struct s_player
 	double	plane_y;
 }	t_player;
 
+typedef struct s_ray
+{
+	double	dir_x;
+	double	dir_y;
+	double	delta_x;
+	double	delta_y;
+	double	side_x;
+	double	side_y;
+	int		map_x;
+	int		map_y;
+	int		step_x;
+	int		step_y;
+	int		side;
+	double	perp;
+}	t_ray;
+
 typedef struct s_game
 {
 	t_config	cfg;
@@ -116,7 +132,18 @@ void	init_window(t_game *g);
 void	setup_hooks(t_game *g);
 void	put_pixel(t_img *img, int x, int y, int color);
 int		render(t_game *g);
+void	init_ray(t_game *g, t_ray *r, int x);
+void	init_step(t_game *g, t_ray *r);
+void	run_dda(t_game *g, t_ray *r);
+
+//draw view
+int		wall_color(t_ray *r);
+void	cast_rays(t_game *g);
+
+// player set
+void	init_player(t_game *g);
 
 void	print_game_info(t_game *g);
+void	test_ray(t_game *g); //test raycasting values
 
 #endif

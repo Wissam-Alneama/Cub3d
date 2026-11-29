@@ -6,7 +6,7 @@
 /*   By: maryaada <maryaada@student.42abui.ae>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 07:31:34 by maryaada          #+#    #+#             */
-/*   Updated: 2026/11/22 19:48:52 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:55:01 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,9 @@ int	main(int argc, char **argv)
 	}
 	ft_bzero(&g, sizeof(t_game));
 	parse_file(&g, argv[1]);
-	print_game_info(&g);
+	init_player(&g);
+		test_ray(&g);
+		print_game_info(&g);
 	init_window(&g);
 	setup_hooks(&g);
 	mlx_loop(g.mlx);
