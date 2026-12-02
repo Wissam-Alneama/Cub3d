@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   window.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maryaada <maryaada@student.42abui.ae>      +#+  +:+       +#+        */
+/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 19:35:07 by maryaada          #+#    #+#             */
-/*   Updated: 2026/11/22 19:46:16 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:15:37 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@ void	put_pixel(t_img *img, int x, int y, int color)
 {
 	char	*dst;
 
+	if (x < 0 || y < 0 || x >= img->width || y >= img->height)
+		return ;
 	dst = img->addr + y * img->line_len + x * (img->bpp / 8);
 	*(unsigned int *)dst = color;
 }
