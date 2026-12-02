@@ -6,7 +6,7 @@
 /*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 15:28:26 by walneama          #+#    #+#             */
-/*   Updated: 2026/11/08 16:32:34 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:13:49 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,12 +36,15 @@ static void	free_mlx(t_game *g)
 	{
 		if (g->tex[i].ptr)
 			mlx_destroy_image(g->mlx, g->tex[i].ptr);
+		g->text[i].ptr = NULL;
 		i++;
 	}
 	if (g->frame.ptr)
 		mlx_destroy_image(g->mlx, g->frame.ptr);
+	g->frame.ptr = NULL;
 	if (g->win)
 		mlx_destroy_window(g->mlx, g->win);
+	g->win = NULL;
 	if (g->mlx)
 	{
 		mlx_destroy_display(g->mlx);
