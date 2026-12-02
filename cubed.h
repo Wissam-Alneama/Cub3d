@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   cubed.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maryaada <maryaada@student.42abui.ae>      +#+  +:+       +#+        */
+/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 07:31:29 by maryaada          #+#    #+#             */
-/*   Updated: 2026/11/29 21:10:49 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:00:56 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUBED_H
 #define CUBED_H
 
-#include <ctype.h>
 # include <stdio.h>
 # include <unistd.h>
 # include <stdlib.h>
@@ -27,6 +26,15 @@
 # define WIN_H 600
 # define KEY_ESC 65307
 
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_S 115
+# define KEY_D 100
+# define KEY_LEFT 65361
+# define KEY_RIGHT 65363
+# define MOVE_SPEED 3.0
+# define ROT_SPEED 2.0
+# define HIT_MARGIN 0.2
 
 typedef enum e_elem
 {
@@ -94,6 +102,16 @@ typedef struct s_ray
 	double	perp;
 }	t_ray;
 
+typedef struct s_keys
+{
+	int	w;
+	int	a;
+	int	s;
+	int	d;
+	int	left;
+	int	right;
+}	t_keys;
+
 typedef struct s_game
 {
 	t_config	cfg;
@@ -101,6 +119,8 @@ typedef struct s_game
 	t_player	player;
 	t_img		frame;
 	t_img		tex[4];
+	t_keys 		keys;
+	double		last_time;
 	char		**lines;
 	void		*mlx;
 	void		*win;
@@ -142,6 +162,18 @@ void	cast_rays(t_game *g);
 
 // player set
 void	init_player(t_game *g);
+void	update_player(t_game *g);
+
+// keys
+int	key_press(int key, t_game *g);
+int	key_release(int key, t_game *g);
+int	focus_out(t_game *g);
+
+// Time
+double	get_time(void);
+double	frame_dt(t_game *g);
+
+int		game_loop(t_game *g);
 
 void	print_game_info(t_game *g);
 void	test_ray(t_game *g); //test raycasting values

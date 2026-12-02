@@ -8,7 +8,7 @@ SRCS   = main.c error.c \
          parsing/parse_file.c parsing/parse_utils.c \
          parsing/parse_element.c parsing/parse_color.c \
 		 parsing/parse_map.c parsing/map_scan.c parsing/map_check.c \
-		 close_window.c window.c render_game.c player.c raycast.c
+		 close_window.c window.c render_game.c player.c raycast.c input.c movement.c time_utils.c game_loop.c
 OBJS   = $(SRCS:.c=.o)
 
 all: $(NAME)

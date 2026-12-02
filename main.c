@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maryaada <maryaada@student.42abui.ae>      +#+  +:+       +#+        */
+/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 07:31:34 by maryaada          #+#    #+#             */
-/*   Updated: 2026/11/29 20:55:01 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:57:27 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ int	main(int argc, char **argv)
 		print_game_info(&g);
 	init_window(&g);
 	setup_hooks(&g);
+	g.last_time = get_time();
 	mlx_loop(g.mlx);
 	free_game(&g);
 	return (0);
