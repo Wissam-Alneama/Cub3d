@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cubed.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 07:31:29 by maryaada          #+#    #+#             */
-/*   Updated: 2026/12/02 13:00:56 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:57:39 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,11 @@ typedef struct s_ray
 	int		step_y;
 	int		side;
 	double	perp;
+	double	wall_x;
+	int		tex_x;
+	int		line_h;
+	int		start;
+	int		end;
 }	t_ray;
 
 typedef struct s_keys
@@ -174,6 +179,13 @@ double	get_time(void);
 double	frame_dt(t_game *g);
 
 int		game_loop(t_game *g);
+
+//texture drawing
+void	set_tex_x(t_game *g, t_ray *r);
+void	draw_wall(t_game *g, t_ray *r, int x);
+int		tex_id(t_ray *r);
+int		get_pixel(t_img *img, int x, int y);
+void	load_textures(t_game *g);
 
 void	print_game_info(t_game *g);
 void	test_ray(t_game *g); //test raycasting values

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 07:31:34 by maryaada          #+#    #+#             */
-/*   Updated: 2026/12/02 12:57:27 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:46:22 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ int	main(int argc, char **argv)
 		test_ray(&g);
 		print_game_info(&g);
 	init_window(&g);
+	load_textures(&g);
+	printf("\n\n\n\n\nNO: %dx%d bpp=%d\n\n\n", g.tex[0].width, g.tex[0].height, g.tex[0].bpp);
 	setup_hooks(&g);
 	g.last_time = get_time();
 	mlx_loop(g.mlx);

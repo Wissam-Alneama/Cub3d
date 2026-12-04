@@ -75,18 +75,19 @@ void	test_ray(t_game *g)
 	printf("hit tile (%d,%d) side=%d perp=%.2f\n",
 		r.map_x, r.map_y, r.side, r.perp);
 }
-//remove whatever is before this
 
 int	wall_color(t_ray *r)
 {
 	if (r->side == 0 && r->step_x > 0)
-		return (0xCC3333);
+	return (0xCC3333);
 	if (r->side == 0)
-		return (0x33CC33);
+	return (0x33CC33);
 	if (r->step_y > 0)
-		return (0x3333CC);
+	return (0x3333CC);
 	return (0xCCCC33);
 }
+
+//remove whatever is before this
 
 static void	draw_span(t_game *g, int x, int from, int to, int color)
 {
@@ -97,22 +98,59 @@ static void	draw_span(t_game *g, int x, int from, int to, int color)
 	}
 }
 
+// static void	draw_column(t_game *g, t_ray *r, int x)
+// {
+// 	int	line_h;
+// 	int	start;
+// 	int	end;
+
+// 	line_h = (int)(WIN_H / r->perp);
+// 	start = WIN_H / 2 - line_h / 2;
+// 	end = WIN_H / 2 + line_h / 2;
+// 	if (start < 0)
+// 		start = 0;
+// 	if (end > WIN_H)
+// 		end = WIN_H;
+// 	set_tex_x(g, r);
+// 	draw_span(g, x, 0, r->start, g->cfg.ceil_color);
+// 	draw_wall(g, r, x);
+// 	draw_span(g, x, r->end, WIN_H, g->cfg.floor_color);
+// }
+
+
+//load the texture for the wall facing north
+
+// static void	draw_column(t_game *g, t_ray *r, int x)
+// {
+// 	r->line_h = (int)(WIN_H / r->perp);
+// 	r->start = WIN_H / 2 - r->line_h / 2;
+// 	r->end = WIN_H / 2 + r->line_h / 2;
+// 	if (r->start < 0)
+// 		r->start = 0;
+// 	if (r->end > WIN_H)
+// 		r->end = WIN_H;
+// 	set_tex_x(g, r);
+// 	draw_span(g, x, 0, r->start, g->cfg.ceil_color);
+// 	if (tex_id(r) == ID_NO)
+// 		draw_wall(g, r, x);
+// 	else
+// 		draw_span(g, x, r->start, r->end, wall_color(r));
+// 	draw_span(g, x, r->end, WIN_H, g->cfg.floor_color);
+// }
+
 static void	draw_column(t_game *g, t_ray *r, int x)
 {
-	int	line_h;
-	int	start;
-	int	end;
-
-	line_h = (int)(WIN_H / r->perp);
-	start = WIN_H / 2 - line_h / 2;
-	end = WIN_H / 2 + line_h / 2;
-	if (start < 0)
-		start = 0;
-	if (end > WIN_H)
-		end = WIN_H;
-	draw_span(g, x, 0, start, g->cfg.ceil_color);
-	draw_span(g, x, start, end, wall_color(r));
-	draw_span(g, x, end, WIN_H, g->cfg.floor_color);
+	r->line_h = (int)(WIN_H / r->perp);
+	r->start = WIN_H / 2 - r->line_h / 2;
+	r->end = WIN_H / 2 + r->line_h / 2;
+	if (r->start < 0)
+		r->start = 0;
+	if (r->end > WIN_H)
+		r->end = WIN_H;
+	set_tex_x(g, r);
+	draw_span(g, x, 0, r->start, g->cfg.ceil_color);
+	draw_wall(g, r, x);
+	draw_span(g, x, r->end, WIN_H, g->cfg.floor_color);
 }
 
 void	cast_rays(t_game *g)
