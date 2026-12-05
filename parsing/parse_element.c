@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_element.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 09:03:00 by walneama          #+#    #+#             */
-/*   Updated: 2026/11/14 14:15:28 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:55:57 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ static void	parse_texture(t_game *g, int id, char *s)
 {
 	size_t	len;
 	int		fd;
+	char	buf[9];
 
 	len = path_len(g, s);
 	g->cfg.tex_path[id] = ft_substr(s, 0, len);
@@ -70,6 +71,11 @@ static void	parse_texture(t_game *g, int id, char *s)
 	fd = open(g->cfg.tex_path[id], O_RDONLY);
 	if (fd < 0)
 		error_exit(g, "Cannot open texture file");
+	if (read(fd, buf, 9) != 9 || ft_strncmp(buf, "/* XPM */", 9) != 0)
+	{
+		close(fd);
+		error_exit(g, "Texture is not a valid XPM file");
+	}
 	close(fd);
 }
 

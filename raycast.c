@@ -140,6 +140,8 @@ static void	draw_span(t_game *g, int x, int from, int to, int color)
 
 static void	draw_column(t_game *g, t_ray *r, int x)
 {
+	if (r->perp < 0.05) //added recently
+		r->perp = 0.05;
 	r->line_h = (int)(WIN_H / r->perp);
 	r->start = WIN_H / 2 - r->line_h / 2;
 	r->end = WIN_H / 2 + r->line_h / 2;

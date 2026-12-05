@@ -6,7 +6,7 @@
 /*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:27:56 by maryaada          #+#    #+#             */
-/*   Updated: 2026/12/04 15:57:46 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:55:32 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,13 +76,26 @@ void	draw_wall(t_game *g, t_ray *r, int x)
 	}
 }
 
+// int	tex_id(t_ray *r)
+// {
+// 	if (r->side == 0 && r->step_x > 0)
+// 		return (ID_WE);
+// 	if (r->side == 0)
+// 		return (ID_EA);
+// 	if (r->step_y > 0)
+// 		return (ID_NO);
+// 	return (ID_SO);
+// }
+
+
+
 int	tex_id(t_ray *r)
 {
-	if (r->side == 0 && r->step_x > 0)
-		return (ID_WE);
-	if (r->side == 0)
+	if (r->side == 0 && r->dir_x > 0)
 		return (ID_EA);
-	if (r->step_y > 0)
-		return (ID_NO);
-	return (ID_SO);
+	if (r->side == 0)
+		return (ID_WE);
+	if (r->dir_y > 0)
+		return (ID_SO);
+	return (ID_NO);
 }
