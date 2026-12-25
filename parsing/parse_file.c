@@ -6,7 +6,7 @@
 /*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 16:13:00 by walneama          #+#    #+#             */
-/*   Updated: 2026/11/16 10:41:12 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:34:32 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,6 @@ static void	check_extension(t_game *g, char *path)
 	len = ft_strlen(path);
 	if (len <= 4 || ft_strncmp(path + len - 4, ".cub", 4) != 0)
 		error_exit(g, "Map file must have the .cub extension");
-
-	// we can add this check:
-	// path doesn't include / by checking that path[len - 5] is not '/'
 }
 
 static int	count_lines(char *path)

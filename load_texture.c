@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   load_texture.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
+/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:27:56 by maryaada          #+#    #+#             */
-/*   Updated: 2026/12/05 15:55:32 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:37:13 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,19 +75,6 @@ void	draw_wall(t_game *g, t_ray *r, int x)
 		y++;
 	}
 }
-
-// int	tex_id(t_ray *r)
-// {
-// 	if (r->side == 0 && r->step_x > 0)
-// 		return (ID_WE);
-// 	if (r->side == 0)
-// 		return (ID_EA);
-// 	if (r->step_y > 0)
-// 		return (ID_NO);
-// 	return (ID_SO);
-// }
-
-
 
 int	tex_id(t_ray *r)
 {

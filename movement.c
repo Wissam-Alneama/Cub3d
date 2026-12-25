@@ -6,39 +6,38 @@
 /*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:15:11 by walneama          #+#    #+#             */
-/*   Updated: 2026/12/02 12:42:24 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:45:54 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cubed.h"
 
-static int	is_wall(t_game *g, double x, double y)
+static void	forward_move(t_game *g, double *mx, double *my)
 {
-	int	mx;
-	int	my;
-
-	mx = (int)x;
-	my = (int)y;
-	if (x < 0 || y < 0 || mx >= g->map.width || my >= g->map.height)
-		return (1);
-	return (g->map.grid[my][mx] != '0');
+	if (g->keys.w)
+	{
+		*mx += g->player.dir_x;
+		*my += g->player.dir_y;
+	}
+	if (g->keys.s)
+	{
+		*mx -= g->player.dir_x;
+		*my -= g->player.dir_y;
+	}
 }
 
-static int	blocked(t_game *g, double x, double y)
+static void	side_move(t_game *g, double *mx, double *my)
 {
-	// HIT_MARGIN -> how close the player center may get to the wall
-	return (is_wall(g, x + HIT_MARGIN, y + HIT_MARGIN)
-		|| is_wall(g, x - HIT_MARGIN, y + HIT_MARGIN)
-		|| is_wall(g, x + HIT_MARGIN, y - HIT_MARGIN)
-		|| is_wall(g, x - HIT_MARGIN, y - HIT_MARGIN));
-}
-
-static void	try_move(t_game *g, double nx, double ny)
-{
-	if (!blocked(g, nx, g->player.y))
-		g->player.x = nx;
-	if (!blocked(g, g->player.x, ny))
-		g->player.y = ny;
+	if (g->keys.d)
+	{
+		*mx -= g->player.dir_y;
+		*my += g->player.dir_x;
+	}
+	if (g->keys.a)
+	{
+		*mx += g->player.dir_y;
+		*my -= g->player.dir_x;
+	}
 }
 
 static void	move_player(t_game *g, double dt)
@@ -49,22 +48,8 @@ static void	move_player(t_game *g, double dt)
 
 	mx = 0;
 	my = 0;
-	if (g->keys.w)
-		mx += g->player.dir_x;
-	if (g->keys.w)
-		my += g->player.dir_y;
-	if (g->keys.s)
-		mx -= g->player.dir_x;
-	if (g->keys.s)
-		my -= g->player.dir_y;
-	if (g->keys.d)
-		mx -= g->player.dir_y;
-	if (g->keys.d)
-		my += g->player.dir_x;
-	if (g->keys.a)
-		mx += g->player.dir_y;
-	if (g->keys.a)
-		my -= g->player.dir_x;
+	forward_move(g, &mx, &my);
+	side_move(g, &mx, &my);
 	len = sqrt(mx * mx + my * my);
 	if (len == 0)
 		return ;

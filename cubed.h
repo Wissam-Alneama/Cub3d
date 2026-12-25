@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   cubed.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
+/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 07:31:29 by maryaada          #+#    #+#             */
-/*   Updated: 2026/12/04 15:57:39 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/12/25 17:52:44 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUBED_H
-#define CUBED_H
+# define CUBED_H
 
 # include <stdio.h>
 # include <unistd.h>
@@ -124,7 +124,7 @@ typedef struct s_game
 	t_player	player;
 	t_img		frame;
 	t_img		tex[4];
-	t_keys 		keys;
+	t_keys		keys;
 	double		last_time;
 	char		**lines;
 	void		*mlx;
@@ -170,9 +170,10 @@ void	init_player(t_game *g);
 void	update_player(t_game *g);
 
 // keys
-int	key_press(int key, t_game *g);
-int	key_release(int key, t_game *g);
-int	focus_out(t_game *g);
+int		key_press(int key, t_game *g);
+int		key_release(int key, t_game *g);
+int		focus_out(t_game *g);
+void	try_move(t_game *g, double nx, double ny);
 
 // Time
 double	get_time(void);
@@ -186,8 +187,5 @@ void	draw_wall(t_game *g, t_ray *r, int x);
 int		tex_id(t_ray *r);
 int		get_pixel(t_img *img, int x, int y);
 void	load_textures(t_game *g);
-
-void	print_game_info(t_game *g);
-void	test_ray(t_game *g); //test raycasting values
 
 #endif
