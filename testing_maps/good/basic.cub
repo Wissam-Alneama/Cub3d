@@ -3,8 +3,8 @@ SO ./textures/s.xpm
 WE ./textures/w.xpm
 EA ./textures/e.xpm
 
-F 220,100,0
-C 225,30,0
+F 100,110,120
+C 40,80,140
 
 111111
 100101

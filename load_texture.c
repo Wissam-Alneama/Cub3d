@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   load_texture.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:27:56 by maryaada          #+#    #+#             */
-/*   Updated: 2026/12/25 17:37:13 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/25 20:58:37 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	set_tex_x(t_game *g, t_ray *r)
 		wall_x = g->player.x + r->perp * r->dir_x;
 	wall_x -= floor(wall_x);
 	r->tex_x = (int)(wall_x * t->width);
-	if ((r->side == 0 && r->dir_x > 0) || (r->side == 1 && r->dir_y < 0))
+	if ((r->side == 0 && r->dir_x < 0) || (r->side == 1 && r->dir_y > 0))
 		r->tex_x = t->width - r->tex_x - 1;
 }
 
