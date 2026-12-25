@@ -6,7 +6,7 @@
 /*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 07:31:29 by maryaada          #+#    #+#             */
-/*   Updated: 2026/12/25 17:52:44 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/25 22:11:25 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,6 +130,14 @@ typedef struct s_game
 	void		*mlx;
 	void		*win;
 }	t_game;
+
+typedef struct s_span
+{
+	int	x;
+	int	from;
+	int	to;
+	int	color;
+}	t_span;
 
 // error checking
 void	free_tab(char **tab);

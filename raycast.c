@@ -3,26 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
+/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 17:49:54 by walneama          #+#    #+#             */
-/*   Updated: 2026/12/25 20:13:21 by maryaada         ###   ########.fr       */
+/*   Updated: 2026/12/25 22:12:09 by walneama         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cubed.h"
 
-static void	draw_span(t_game *g, int x, int from, int to, int color)
+static void	draw_span(t_game *g, t_span *s)
 {
-	while (from < to)
+	while (s->from < s->to)
 	{
-		put_pixel(&g->frame, x, from, color);
-		from++;
+		put_pixel(&g->frame, s->x, s->from, s->color);
+		s->from++;
 	}
 }
 
 static void	draw_column(t_game *g, t_ray *r, int x)
 {
+	t_span	s;
+
 	if (r->perp < 0.05)
 		r->perp = 0.05;
 	r->line_h = (int)(WIN_H / r->perp);
@@ -33,9 +35,16 @@ static void	draw_column(t_game *g, t_ray *r, int x)
 	if (r->end > WIN_H)
 		r->end = WIN_H;
 	set_tex_x(g, r);
-	draw_span(g, x, 0, r->start, g->cfg.ceil_color);
+	s.x = x;
+	s.from = 0;
+	s.to = r->start;
+	s.color = g->cfg.ceil_color;
+	draw_span(g, &s);
 	draw_wall(g, r, x);
-	draw_span(g, x, r->end, WIN_H, g->cfg.floor_color);
+	s.from = r->end;
+	s.to = WIN_H;
+	s.color = g->cfg.floor_color;
+	draw_span(g, &s);
 }
 
 void	cast_rays(t_game *g)
