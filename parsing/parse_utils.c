@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 08:06:07 by walneama          #+#    #+#             */
-/*   Updated: 2026/11/11 08:58:41 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/26 15:29:07 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cubed.h"
-
-// is_ws, skip_ws, is_blank, all_seen
 
 int	is_ws(char c)
 {

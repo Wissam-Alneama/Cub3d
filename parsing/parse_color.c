@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_color.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: walneama <walneama@student.42.fr>          +#+  +:+       +#+        */
+/*   By: maryaada <maryaada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 12:00:03 by walneama          #+#    #+#             */
-/*   Updated: 2026/12/25 17:34:04 by walneama         ###   ########.fr       */
+/*   Updated: 2026/12/26 15:28:50 by maryaada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cubed.h"
-
-// read_component, set_color, parse_color
 
 static char	*read_component(t_game *g, char *s, int *out)
 {
