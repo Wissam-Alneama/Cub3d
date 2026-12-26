@@ -91,11 +91,11 @@ EA ./textures/e.xpm
 F 220,100,0  
 C 225,30,0  
   
-        1111111111  
-        1000000001  
-  1111111100N000001  
-  1000000000000001  
-  1111111111111111
+1111111111
+1000000001
+110N000001
+1000000001
+1111111111
 
 ### Elements
 
@@ -196,10 +196,11 @@ convert wall.png wall.xpm
     
 - [MiniLibX for Linux (42Paris)](https://github.com/42Paris/minilibx-linux): sources and README
     
-- [Harm Smits, 42 Docs: MiniLibX](https://harm-smits.github.io/42docs/libs/minilibx): events, images and hooks
+- [42 Docs: MiniLibX](https://harm-smits.github.io/42docs/libs/minilibx): events, images and hooks
     
 - The original Wolfenstein 3D, linked from the subject: http://users.atw.hu/wolf3d/
     
 - man 3 math and the X11 X.h header for event and mask values
     
-- [Youtube Raycasting Video]
+- [Wolfenstein Raycasting Video](https://www.youtube.com/watch?v=eOCQfxRQ2pY)
+- [Medium article](https://devabdilah.medium.com/3d-ray-casting-game-with-cub3d-7a116376056a)
